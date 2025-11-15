@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>November Surprise</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; text-align:center; background: linear-gradient(135deg,#fef3c7,#bfdbfe);}
+.page { display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh;}
+.hidden { display:none;}
+input { padding:10px; font-size:16px; margin:10px;}
+button { padding:10px 20px; font-size:16px; margin:10px; border:none; border-radius:5px; cursor:pointer;}
+#envelope { width:300px; height:200px; background:#ffeb3b; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.2); position:relative; cursor:pointer; margin:50px;}
+#flap { width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-bottom:100px solid #fdd835; position:absolute; top:-100px; left:0; transition:1s;}
+#envelope.open #flap { transform: rotateX(180deg);}
+#letter { padding:20px; display:none; text-align:center;}
+#envelope.open #letter { display:block;}
+#yes-btn { background-color:#34d399; color:white;}
+#no-btn { background-color:#60a5fa; color:white;}
+</style>
+</head>
+<body>
+
+<!-- Password Page -->
+<div id="password-page" class="page">
+  <h2 style="color:#ff5722;">Enter the day that made November special for us.</h2>
+  <input type="password" id="password" placeholder="Enter password">
+  <button id="submit-password">Submit</button>
+  <p id="pass-error" style="color:red;"></p>
+</div>
+
+<!-- Envelope Page -->
+<div id="envelope-page" class="page hidden">
+  <div id="envelope">
+    <div id="flap"></div>
+    <div id="letter">
+      <p style="color:#0d47a1; font-size:16px;">I’m truly sorry if my words or actions made you feel anything less than appreciated. I never meant to upset you, and I value you more than you think. I just want things to feel light and good between us again. November is a special month for us, and I don’t want it to have any bad moments between us. Let’s make this November our best one yet so please forgive me.</p>
+      <button id="next-btn" style="font-size:24px; cursor:pointer;">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- Choice Page -->
+<div id="choice-page" class="page hidden">
+  <p id="choose-msg" style="font-size:18px; color:#f57c00;">If you forgive me, press Yes. If not, press No.</p>
+  <button id="yes-btn">Yes</button>
+  <button id="no-btn">No</button>
+  <p id="response-msg" style="margin-top:20px; font-size:16px; color:#d500f9;"></p>
+</div>
+
+<script>
+const passwordPage = document.getElementById('password-page');
+const envelopePage = document.getElementById('envelope-page');
+const choicePage = document.getElementById('choice-page');
+const submitPassword = document.getElementById('submit-password');
+const passwordInput = document.getElementById('password');
+const passError = document.getElementById('pass-error');
+
+const envelope = document.getElementById('envelope');
+const nextBtn = document.getElementById('next-btn');
+const yesBtn = document.getElementById('yes-btn');
+const noBtn = document.getElementById('no-btn');
+const responseMsg = document.getElementById('response-msg');
+
+submitPassword.addEventListener('click', ()=>{
+  if(passwordInput.value==='2323'){
+    passwordPage.classList.add('hidden');
+    envelopePage.classList.remove('hidden');
+  }else{ passError.textContent='Incorrect password!'; }
+});
+
+envelope.addEventListener('click', ()=>{
+  envelope.classList.add('open');
+  document.getElementById('letter').style.display='block';
+});
+
+nextBtn.addEventListener('click', ()=>{
+  envelopePage.classList.add('hidden');
+  choicePage.classList.remove('hidden');
+});
+
+yesBtn.addEventListener('click', ()=>{
+  responseMsg.textContent="I'm glad you forgave me 💛\nBtw, tomorrow at 6 PM is our special time… the surprises aren’t over, and I’ll make you even happier!";
+  for(let i=0;i<100;i++){
+    const confetti = document.createElement('div');
+    confetti.textContent='🎉';
+    confetti.style.position='fixed';
+    confetti.style.top=Math.random()*100+'%';
+    confetti.style.left=Math.random()*100+'%';
+    confetti.style.fontSize=(Math.random()*24+12)+'px';
+    confetti.style.zIndex=1000;
+    document.body.appendChild(confetti);
+    setTimeout(()=>{ confetti.remove(); },3000);
+  }
+});
+
+noBtn.addEventListener('click', ()=>{
+  responseMsg.textContent="Okay… I’ll keep trying 💙\nBtw, tomorrow at 6 PM is our special time… the surprises aren’t over, and I’ll make you even happier!";
+});
+</script>
+
+</body>
+</html>
